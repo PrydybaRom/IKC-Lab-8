@@ -1,0 +1,15 @@
+
+[controller]
+control ansible_connection=local
+
+[loadbalancer]
+lb01 ansible_user=student ansible_password=student
+
+[webserver]
+app01 ansible_user=student ansible_password=student
+app02 ansible_user=student ansible_password=student
+
+[all:vars]
+ansible_connection=ssh
+ansible_become=true
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'

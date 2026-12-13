@@ -1,0 +1,28 @@
+---
+- name: Configure Nginx Load Balancer
+  hosts: loadbalancer
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copy Nginx configuration
+      copy:
+        src: /ansible/playbooks/nginx.conf
+        dest: /etc/nginx/sites-available/default
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Check Nginx configuration
+      command: nginx -t
+      changed_when: false
+
+    - name: Start Nginx
+      command: nginx
+      args:
+        creates: /run/nginx.pid
